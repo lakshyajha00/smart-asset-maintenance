@@ -6,3 +6,4 @@ db.sqlite-shm
 db.sqlite-wal
 .maintainance-app_mta_build_tmp/
 Makefile_*.mta
+.cdsrc-private.json
