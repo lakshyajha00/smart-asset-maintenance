@@ -1,0 +1,80 @@
+_schema-version: "3.1"
+ID: maintainance-app
+version: 1.0.0
+description: Smart Asset Maintenance Management System
+
+modules:
+  - name: maintainance-app-srv
+    type: nodejs
+    path: .
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 1024M
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    build-parameters:
+      builder: npm
+      ignore:
+        - node_modules/
+        - app/
+        - db.sqlite
+        - db.sqlite-shm
+        - db.sqlite-wal
+    requires:
+      - name: maintainance-app-xsuaa
+      - name: maintainance-app-db
+
+  - name: maintainance-app-db-deployer
+    type: hdb
+    path: db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: maintainance-app-db
+
+  - name: maintainance-app-ui
+    type: html5
+    path: app/assetsapp
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+      supported-platforms: []
+    requires:
+      - name: srv-api
+
+resources:
+  - name: maintainance-app-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: maintainance-app
+        tenant-mode: dedicated
+
+  - name: maintainance-app-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: maintainance-app-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: maintainance-app-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0

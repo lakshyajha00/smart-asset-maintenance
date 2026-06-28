@@ -1,0 +1,8 @@
+node_modules/
+dist/
+mta_archives/
+db.sqlite
+db.sqlite-shm
+db.sqlite-wal
+.maintainance-app_mta_build_tmp/
+Makefile_*.mta

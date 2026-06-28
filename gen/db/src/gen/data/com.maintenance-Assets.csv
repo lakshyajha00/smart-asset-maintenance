@@ -1,0 +1,4 @@
+ID;name;location;status
+aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa;Conveyor Belt A1;Plant 1 - Floor 2;operational
+aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa;HVAC Unit B3;Plant 1 - Roof;underMaintenance
+aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa;Generator G2;Plant 2 - Basement;operational

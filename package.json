@@ -1,0 +1,38 @@
+{
+  "name": "maintainance-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.0.0",
+    "@sap/cds": "^9",
+    "@sap/hana-client": "^2.29.23",
+    "@sap/xssec": "^4.13.0",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4.0",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-assetsapp": "cds watch --open com.maintenance.assetsapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "cds": {
+    "requires": {
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "db.sqlite"
+          }
+        },
+        "[production]": {
+          "kind": "hana"
+        }
+      }
+    }
+  }
+}

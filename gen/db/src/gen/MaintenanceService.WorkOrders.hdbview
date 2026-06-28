@@ -1,0 +1,12 @@
+VIEW MaintenanceService_WorkOrders AS SELECT
+  WorkOrders_0.ID,
+  WorkOrders_0.createdAt,
+  WorkOrders_0.createdBy,
+  WorkOrders_0.modifiedAt,
+  WorkOrders_0.modifiedBy,
+  WorkOrders_0.asset_ID,
+  WorkOrders_0.technician_ID,
+  WorkOrders_0.description,
+  WorkOrders_0.priority,
+  WorkOrders_0.status
+FROM com_maintenance_WorkOrders AS WorkOrders_0

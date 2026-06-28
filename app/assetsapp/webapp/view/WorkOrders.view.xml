@@ -1,0 +1,47 @@
+<mvc:View controllerName="com.maintenance.assetsapp.controller.WorkOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="workOrdersPage" title="{i18n>workOrdersTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Table id="workOrdersTable"
+                mode="MultiSelect"
+                items="{path: '/WorkOrders', parameters: {$expand: 'technician'}}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>workOrdersTitle}"/>
+                        <ToolbarSpacer/>
+                        <Button text="{i18n>deleteSelected}" icon="sap-icon://delete" press=".onDeleteSelected" type="Reject"/>
+                        <Button icon="sap-icon://add" press=".onCreatePress"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="{i18n>descriptionCol}"/></Column>
+                    <Column><Text text="{i18n>priorityCol}"/></Column>
+                    <Column><Text text="{i18n>statusCol}"/></Column>
+                    <Column><Text text="{i18n>technicianCol}"/></Column>
+                    <Column><Text text="{i18n>actionsCol}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{description}"/>
+                            <Text text="{priority}"/>
+                            <ObjectStatus text="{status}"
+                                state="{= ${path:'status', targetType:'any'} === 'closed' ? 'Success' : (${path:'status', targetType:'any'} === 'open' ? 'Warning' : 'None') }"/>
+                            <Text text="{technician/name}"/>
+                            <HBox>
+                                <Button text="{i18n>submitBtn}" type="Emphasized" press=".onSubmit"
+                                         visible="{= ${path:'status', targetType:'any'} === 'open'}"/>
+                                <Button text="{i18n>approveBtn}" type="Accept" press=".onApprove"
+                                         visible="{= ${path:'status', targetType:'any'} === 'open' || ${path:'status', targetType:'any'} === 'pendingApproval'}"/>
+                                <Button text="{i18n>rejectBtn}" type="Reject" press=".onReject"
+                                         visible="{= ${path:'status', targetType:'any'} === 'open' || ${path:'status', targetType:'any'} === 'pendingApproval'}"/>
+                                <Button icon="sap-icon://attachment" press=".onAttach" type="Transparent"/>
+                           </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

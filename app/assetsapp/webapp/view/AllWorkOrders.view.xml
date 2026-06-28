@@ -1,0 +1,38 @@
+<mvc:View controllerName="com.maintenance.assetsapp.controller.AllWorkOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="allWorkOrdersPage" title="All Work Orders" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Table id="allWorkOrdersTable"
+                mode="MultiSelect"
+                items="{path: '/WorkOrders', parameters: {$expand: 'technician,asset'}}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="All Work Orders"/>
+                        <ToolbarSpacer/>
+                        <Button text="Delete Selected" icon="sap-icon://delete" press=".onDeleteSelected" type="Reject"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="Asset"/></Column>
+                    <Column><Text text="Description"/></Column>
+                    <Column><Text text="Priority"/></Column>
+                    <Column><Text text="Status"/></Column>
+                    <Column><Text text="Technician"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{asset/name}"/>
+                            <Text text="{description}"/>
+                            <Text text="{priority}"/>
+                            <ObjectStatus text="{status}"
+                                state="{= ${path:'status', targetType:'any'} === 'closed' ? 'Success' : (${path:'status', targetType:'any'} === 'open' ? 'Warning' : 'None') }"/>
+                            <Text text="{technician/name}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

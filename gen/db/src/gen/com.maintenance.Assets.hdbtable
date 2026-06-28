@@ -1,0 +1,11 @@
+COLUMN TABLE com_maintenance_Assets (
+  ID NVARCHAR(36) NOT NULL,
+  createdAt TIMESTAMP,
+  createdBy NVARCHAR(255),
+  modifiedAt TIMESTAMP,
+  modifiedBy NVARCHAR(255),
+  name NVARCHAR(100),
+  location NVARCHAR(100),
+  status NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)

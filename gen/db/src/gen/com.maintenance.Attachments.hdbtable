@@ -1,0 +1,12 @@
+COLUMN TABLE com_maintenance_Attachments (
+  ID NVARCHAR(36) NOT NULL,
+  createdAt TIMESTAMP,
+  createdBy NVARCHAR(255),
+  modifiedAt TIMESTAMP,
+  modifiedBy NVARCHAR(255),
+  workOrder_ID NVARCHAR(36),
+  fileName NVARCHAR(255),
+  mediaType NVARCHAR(100),
+  content BLOB,
+  PRIMARY KEY(ID)
+)

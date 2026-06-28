@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_MAINTENANCE_ASSETS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.maintenance-Assets.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ";"
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "NAME",
+          "LOCATION",
+          "STATUS"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "NAME": "name",
+        "LOCATION": "location",
+        "STATUS": "status"
+      }
+    }
+  ]
+}

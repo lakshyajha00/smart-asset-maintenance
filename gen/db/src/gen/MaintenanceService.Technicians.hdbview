@@ -1,0 +1,9 @@
+VIEW MaintenanceService_Technicians AS SELECT
+  Technicians_0.ID,
+  Technicians_0.createdAt,
+  Technicians_0.createdBy,
+  Technicians_0.modifiedAt,
+  Technicians_0.modifiedBy,
+  Technicians_0.name,
+  Technicians_0.email
+FROM com_maintenance_Technicians AS Technicians_0

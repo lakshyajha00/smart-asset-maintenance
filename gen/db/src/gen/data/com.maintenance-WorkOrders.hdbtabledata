@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "COM_MAINTENANCE_WORKORDERS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "com.maintenance-WorkOrders.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ";"
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "ASSET_ID",
+          "TECHNICIAN_ID",
+          "DESCRIPTION",
+          "PRIORITY",
+          "STATUS"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "ASSET_ID": "asset_ID",
+        "TECHNICIAN_ID": "technician_ID",
+        "DESCRIPTION": "description",
+        "PRIORITY": "priority",
+        "STATUS": "status"
+      }
+    }
+  ]
+}

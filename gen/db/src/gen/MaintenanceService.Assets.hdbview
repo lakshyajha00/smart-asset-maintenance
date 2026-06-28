@@ -1,0 +1,10 @@
+VIEW MaintenanceService_Assets AS SELECT
+  Assets_0.ID,
+  Assets_0.createdAt,
+  Assets_0.createdBy,
+  Assets_0.modifiedAt,
+  Assets_0.modifiedBy,
+  Assets_0.name,
+  Assets_0.location,
+  Assets_0.status
+FROM com_maintenance_Assets AS Assets_0

@@ -1,0 +1,11 @@
+VIEW MaintenanceService_Attachments AS SELECT
+  Attachments_0.ID,
+  Attachments_0.createdAt,
+  Attachments_0.createdBy,
+  Attachments_0.modifiedAt,
+  Attachments_0.modifiedBy,
+  Attachments_0.workOrder_ID,
+  Attachments_0.fileName,
+  Attachments_0.mediaType,
+  Attachments_0.content
+FROM com_maintenance_Attachments AS Attachments_0

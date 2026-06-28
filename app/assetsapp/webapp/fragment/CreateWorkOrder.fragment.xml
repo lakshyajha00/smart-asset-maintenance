@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog id="createDialog" title="{i18n>createWorkOrderTitle}">
+        <content>
+            <l:VerticalLayout width="100%" class="sapUiSmallMargin">
+                <TextArea id="descInput" placeholder="{i18n>descriptionPlaceholder}" rows="3" width="90%"/>
+                <Select id="prioritySelect">
+                    <items>
+                        <core:Item text="{i18n>low}" key="low"/>
+                        <core:Item text="{i18n>medium}" key="medium"/>
+                        <core:Item text="{i18n>high}" key="high"/>
+                        <core:Item text="{i18n>critical}" key="critical"/>
+                    </items>
+                </Select>
+                <Select id="technicianSelect" forceSelection="false">
+                    <items>
+                        <core:ListItem text="{i18n>selectTechnician}" key=""/>
+                    </items>
+                </Select>
+            </l:VerticalLayout>
+        </content>
+        <buttons>
+            <Button text="{i18n>createBtn}" type="Emphasized" press=".onCreateConfirm"/>
+            <Button text="{i18n>cancelBtn}" press=".onCreateCancel"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

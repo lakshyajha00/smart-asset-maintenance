@@ -1,0 +1,50 @@
+<mvc:View controllerName="com.maintenance.assetsapp.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout">
+    <Page id="dashboardPage" title="{i18n>dashboardTitle}">
+        <content>
+            <l:VerticalLayout width="100%" class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" class="sapUiSmallMargin">
+                    <GenericTile id="tileAssets" header="{i18n>totalAssets}" 
+                        press=".onTileAssets" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <NumericContent id="numAssets" 
+                                value="{dashboard>/totalAssets}" 
+                                icon="sap-icon://factory"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="tileOpen" header="{i18n>openWorkOrders}" 
+                        press=".onTileOpen" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <NumericContent id="numOpen" 
+                                value="{dashboard>/openOrders}" 
+                                icon="sap-icon://work-history" 
+                                valueColor="Critical"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="tilePending" header="{i18n>pendingApproval}" 
+                        press=".onTilePending" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <NumericContent id="numPending" 
+                                value="{dashboard>/pendingOrders}" 
+                                icon="sap-icon://pending" 
+                                valueColor="Critical"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile id="tileClosed" header="{i18n>closedOrders}" 
+                        press=".onTileClosed">
+                        <TileContent>
+                            <NumericContent id="numClosed" 
+                                value="{dashboard>/closedOrders}" 
+                                icon="sap-icon://accept" 
+                                valueColor="Good"/>
+                        </TileContent>
+                    </GenericTile>
+                </HBox>
+                <Button text="{i18n>viewAllAssets}" icon="sap-icon://arrow-right" 
+                    press=".onNavToAssets" class="sapUiSmallMargin"/>
+            </l:VerticalLayout>
+        </content>
+    </Page>
+</mvc:View>

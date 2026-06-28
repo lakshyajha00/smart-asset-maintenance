@@ -1,0 +1,30 @@
+<mvc:View controllerName="com.maintenance.assetsapp.controller.Assets"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>assetsTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <SearchField id="searchField" placeholder="{i18n>searchPlaceholder}" 
+                search=".onSearch" liveChange=".onSearch" width="300px"/>
+        </headerContent>
+        <content>
+            <Table id="assetsTable" items="{/Assets}">
+                <columns>
+                    <Column id="colName"><Text id="txtName" text="{i18n>assetFleetName}"/></Column>
+                    <Column id="colLoc"><Text id="txtLoc" text="{i18n>deploymentLocation}"/></Column>
+                    <Column id="colStat"><Text id="txtStat" text="{i18n>statusTier}"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="cliAssets" type="Navigation" press=".onAssetSelect">
+                        <cells>
+                            <ObjectIdentifier id="cellName" title="{name}"/>
+                            <Text id="cellLoc" text="{location}"/>
+                            <ObjectStatus id="cellStat" 
+                                text="{status}" 
+                                state="{= ${status} === 'operational' ? 'Success' : (${status} === 'underMaintenance' ? 'Warning' : 'Error') }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

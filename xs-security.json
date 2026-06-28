@@ -1,0 +1,35 @@
+{
+  "xsappname": "maintainance-app",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Technician",
+      "description": "Technician - Create and view work orders"
+    },
+    {
+      "name": "$XSAPPNAME.Manager",
+      "description": "Manager - Approve and reject work orders"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin - Full access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Technician",
+      "description": "Technician role",
+      "scope-references": ["$XSAPPNAME.Technician"]
+    },
+    {
+      "name": "Manager",
+      "description": "Manager role",
+      "scope-references": ["$XSAPPNAME.Technician", "$XSAPPNAME.Manager"]
+    },
+    {
+      "name": "Admin",
+      "description": "Admin role",
+      "scope-references": ["$XSAPPNAME.Technician", "$XSAPPNAME.Manager", "$XSAPPNAME.Admin"]
+    }
+  ]
+}

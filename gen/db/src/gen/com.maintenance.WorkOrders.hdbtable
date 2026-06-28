@@ -1,0 +1,13 @@
+COLUMN TABLE com_maintenance_WorkOrders (
+  ID NVARCHAR(36) NOT NULL,
+  createdAt TIMESTAMP,
+  createdBy NVARCHAR(255),
+  modifiedAt TIMESTAMP,
+  modifiedBy NVARCHAR(255),
+  asset_ID NVARCHAR(36),
+  technician_ID NVARCHAR(36),
+  description NVARCHAR(500),
+  priority NVARCHAR(5000),
+  status NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)
